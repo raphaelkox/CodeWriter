@@ -21,16 +21,16 @@ namespace KXL {
 
                 cw.WriteUsing("System", "System.Collections.Generic", "UnityEngine");
 
-                cw.WriteNameSpace("KXL");
+                cw.StartNamespace("KXL");
 
                 cw.WriteEnum("EnemyStateID", "Idle", "Move", "Track", "Hurt");
 
                 CodeWriter.ClassHeaderBuilder enemyClass = new("EnemyFSM");
-                cw.WriteClassHeader(enemyClass);
+                cw.StartClass(enemyClass);
                 cw.WriteProtectedField("int", "health");
                 cw.EndClass();
 
-                cw.WriteInterfaceHeader("IDamageable");
+                cw.StartInterface("IDamageable");
                 cw.WriteInterfaceFunction("TakeDamage", "void", new()
                 {
                     ("float", "damageAmount"),
@@ -38,7 +38,7 @@ namespace KXL {
                 });
                 cw.EndInterface();
 
-                cw.WriteInterfaceHeader("IShakeable");
+                cw.StartInterface("IShakeable");
                 cw.WriteInterfaceFunction("ReceiveImpulse", "void", new()
                 {
                     ("float", "intensity"),
@@ -49,7 +49,7 @@ namespace KXL {
 
                 skeletonClass.WithParent("EnemyFSM");
                 skeletonClass.WithInterfaces("IDamageable", "IShakeable");
-                cw.WriteClassHeader(skeletonClass);
+                cw.StartClass(skeletonClass);
 
                 CodeWriter.FieldBuilder rigidBody = 
                     new CodeWriter.FieldBuilder("Rigidbody2D","rb")
@@ -66,7 +66,7 @@ namespace KXL {
                     ("Vector3", "target"),
                     ("float", "deacayTime")
                 );
-                cw.WriteFunctionHeader(trackFunc);
+                cw.StartFunction(trackFunc);
 
                 cw.StartCommentBlock("placeholde function body");
                 cw.WriteComment("some more lines");

@@ -109,12 +109,12 @@ namespace KXL
             SkipLine();
         }
 
-        public void WriteNameSpaceInline(string nameSpace)
+        public void WriteNamespaceInline(string nameSpace)
         {
             WriteLine($"namespace {nameSpace};");
         }
 
-        public void WriteNameSpace(string nameSpace)
+        public void StartNamespace(string nameSpace)
         {
             Write($"namespace {nameSpace}");
             OpenBrace();
@@ -138,7 +138,7 @@ namespace KXL
             CloseBrace();
         }
 
-        public void WriteInterfaceHeader(string interfaceName, params string[] extends)
+        public void StartInterface(string interfaceName, params string[] extends)
         {
             string finalLine = $"public interface {interfaceName}";
 
@@ -308,7 +308,7 @@ namespace KXL
             }
         }
 
-        public void WriteClassHeader(ClassHeaderBuilder builder)
+        public void StartClass(ClassHeaderBuilder builder)
         {
             Write(builder.Build());
             OpenBrace();
@@ -597,7 +597,7 @@ namespace KXL
             }
         }
 
-        public void WriteFunctionHeader(FunctionHeaderBuilder builder, bool noBodyDefinition = false)
+        public void StartFunction(FunctionHeaderBuilder builder, bool noBodyDefinition = false)
         {
             Write(builder.Build());
 
