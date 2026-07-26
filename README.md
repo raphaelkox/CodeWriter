@@ -2,7 +2,7 @@
 
 Small utility to wrap TextWritter for code generation purposes.
 Usually when dealing with Unity InputSystem, I like to wrap it using my own event workflow and manager to handle input recording, and other features and that results in some repetitive coding for each input, so I created this to automate the process, reading from the InputControl asset itself.
-It also keep track of indentation to follow the usual c# style so no need to clean up after the generation and also uses the build pattern for complex declarations of class headers and functions.
+It also keep track of indentation to follow the usual c# style so no need to clean up after the generation and also uses the builder pattern for complex declarations of class headers and functions.
 
 Before making it public I made sure to add just one extra feature: support for both styles of braces (new line, on same line), that can be passed as a paramater to the constructor.
 
